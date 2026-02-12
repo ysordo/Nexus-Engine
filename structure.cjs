@@ -8,6 +8,7 @@ function generateDirectoryTree(startPath, outputFile, depth = 10) {
     '.git',
     'dist',
     '.dist',
+    './dist-electron',
     'docs',
     'build',
     '.vscode',
@@ -41,7 +42,8 @@ function generateDirectoryTree(startPath, outputFile, depth = 10) {
           const stat = fs.statSync(fullPath);
 
           if (stat.isDirectory()) {
-            tree += `${prefix}${isLast ? '└── ' : '├── '}📁${item}/\n`;
+            const dir = `${prefix}${isLast ? '└── ' : '├── '}📁${item}/`;
+            tree += `${dir}${fs.readdirSync(fullPath).length == 0 ? ' '.repeat(50-dir.length).concat('(empty for now)') : ''}\n`;
             buildTree(
               fullPath,
               currentDepth + 1,
@@ -115,20 +117,6 @@ function generateDirectoryTree(startPath, outputFile, depth = 10) {
   tree += '`'.repeat(3) + '\n';
   tree += '📂' + json.name + '/\n';
   buildTree(absoluteStartPath, 0);
-  tree += '`'.repeat(3) + '\n\n';
-
-  tree += '-'.repeat(3) + '\n\n';
-
-  tree += '`'.repeat(3) + '\n';
-  tree += '📂dist/\n';
-  buildOtherTree(path.resolve('./dist'), 0);
-  tree += '`'.repeat(3) + '\n\n';
-
-  tree += '-'.repeat(3) + '\n\n';
-
-  tree += '`'.repeat(3) + '\n';
-  tree += '📂docs/\n';
-  buildOtherTree(path.resolve('./docs'), 0);
   tree += '`'.repeat(3) + '\n\n';
 
   fs.writeFileSync(outputFile, tree, 'utf8');

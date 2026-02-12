@@ -13,19 +13,21 @@ const allowedChannels = [
   'log:error',
   'log:debug',
   'path:normalize',
-  'path:isInsideProject'
+  'path:isInsideProject',
+  'fs:selectDirectory',
+  'project:create',
 ] as const;
 type AllowedChannel = typeof allowedChannels[number];
 
 // API segura expuesta al renderer
 const api = {
-  invoke: (channel: AllowedChannel, ...args: any[]): Promise<any> => {
+  invoke: (channel: AllowedChannel, ...args: unknown[]): Promise<unknown> => {
     if (!allowedChannels.includes(channel)) {
       throw new Error(`Channel "${channel}" not allowed`);
     }
     return ipcRenderer.invoke(channel, ...args);
   },
-  on: (channel: AllowedChannel, callback: (event: IpcRendererEvent, ...args: any[]) => void) => {
+  on: (channel: AllowedChannel, callback: (event: IpcRendererEvent, ...args: unknown[]) => void) => {
     if (!allowedChannels.includes(channel)) {
       throw new Error(`Channel "${channel}" not allowed`);
     }

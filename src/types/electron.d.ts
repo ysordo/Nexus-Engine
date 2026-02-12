@@ -9,12 +9,14 @@ export type AllowedChannel =
   'log:info' |
   'log:warn' |
   'log:error' |
-  'log:debug';
+  'log:debug' |
+  'fs:selectDirectory' |
+  'project:create';
 
 export interface ElectronAPI {
-  invoke: (channel: AllowedChannel, ...args: any[]) => Promise<{ success: boolean; data?: any; error?: string }>;
-  on: (channel: AllowedChannel, callback: (event: IpcRendererEvent, ...args: any[]) => void) => void;
-  removeAllListeners: (channel: AllowedChannel) => void;
+  invoke: (_channel: AllowedChannel, ...args: unknown[]) => Promise<{ success: boolean; data?: unknown; error?: string }>;
+  on: (_channel: AllowedChannel, callback: (_event: IpcRendererEvent, ...args: unknown[]) => void) => void;
+  removeAllListeners: (_channel: AllowedChannel) => void;
 }
 
 declare global {

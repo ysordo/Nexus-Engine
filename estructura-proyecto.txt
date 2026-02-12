@@ -1,11 +1,18 @@
 # Estructura de: nexus-engine#v0.1.0
-## Generated: 11/2/2026, 8:15:56 p.m.
+## Generated: 12/2/2026, 10:19:23 a.m.
 ---
 
 ```
 📂nexus-engine/
+├── 📁dist-electron/
+│   ├── 📄main.js
+│   └── 📄preload.js
 ├── 📁electron/
-│   ├── 📁ipc/                                  (empty for now)
+│   ├── 📁ipc/
+│   │   ├── 📄appHandlers.ts
+│   │   ├── 📄loggerHandlers.ts
+│   │   ├── 📄projectHandlers.ts
+│   │   └── 📄secureHandlers.ts
 │   ├── 📁services/
 │   │   └── 📄LoggerService.ts
 │   ├── 📄main.ts
@@ -17,17 +24,19 @@
 │   │   └── 📄migration_lock.toml
 │   ├── 📄nexus-ide.db
 │   └── 📄schema.prisma
-├── 📁resources/                                (empty for now)
+├── 📁resources/                                  (empty for now)
 ├── 📁src/
 │   ├── 📁components/
-│   │   ├── 📁editors/                          (empty for now)
-│   │   ├── 📁layout/                           (empty for now)
-│   │   ├── 📁modals/                           (empty for now)
-│   │   ├── 📁panels/                           (empty for now)
-│   │   └── 📁ui/                               (empty for now)
-│   ├── 📁engine/                               (empty for now)
-│   ├── 📁hooks/                                (empty for now)
-│   ├── 📁stores/                               (empty for now)
+│   │   ├── 📁editors/                            (empty for now)
+│   │   ├── 📁layout/                             (empty for now)
+│   │   ├── 📁modals/
+│   │   │   └── 📄NewProjectModal.tsx
+│   │   ├── 📁panels/                             (empty for now)
+│   │   └── 📁ui/                                 (empty for now)
+│   ├── 📁engine/                                 (empty for now)
+│   ├── 📁hooks/
+│   │   └── 📄useNewProject.ts
+│   ├── 📁stores/                                 (empty for now)
 │   ├── 📁types/
 │   │   ├── 📄electron.d.ts
 │   │   └── 📄style.d.ts
@@ -39,7 +48,10 @@
 │   ├── 📄App.tsx
 │   ├── 📄index.css
 │   └── 📄main.tsx
-├── 📁templates/                                (empty for now)
+├── 📁templates/
+│   ├── 📄empty.default.scene.json
+│   ├── 📄empty.main.ts
+│   └── 📄empty.schema.prisma
 ├── 📄.env
 ├── 📄.gitignore
 ├── 📄eslint.config.js
@@ -53,3 +65,4 @@
 ├── 📄tsconfig.node.json
 └── 📄vite.config.ts
 ```
+

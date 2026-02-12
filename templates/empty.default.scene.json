@@ -1,0 +1,27 @@
+{
+  "version": "1.0",
+  "name": "Default Scene",
+  "objects": [
+    {
+      "id": "camera",
+      "type": "PerspectiveCamera",
+      "position": [0, 5, 10],
+      "rotation": [0, 0, 0],
+      "scale": [1, 1, 1]
+    },
+    {
+      "id": "light",
+      "type": "DirectionalLight",
+      "position": [10, 10, 10]
+    },
+    {
+      "id": "grid",
+      "type": "GridHelper",
+      "args": [10, 10]
+    }
+  ],
+  "environment": {
+    "background": "#ffffff",
+    "fog": null
+  }
+}

@@ -19,7 +19,7 @@ export const LoggerService = {
   debug: (message: string) => {
     log.debug(message);
   },
-  logProjectAction: (projectId: string, action: string, details?: any) => {
+  logProjectAction: (projectId: string, action: string, details?: unknown) => {
     log.info(`Project ${projectId}: ${action}`, details);
   },
   logError: (context: string, error: Error) => {
