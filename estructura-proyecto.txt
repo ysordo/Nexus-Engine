@@ -1,12 +1,9 @@
 # Estructura de: nexus-engine#v0.1.0
-## Generated: 12/2/2026, 10:19:23 a.m.
+## Generated: 12/2/2026, 10:33:17 p.m.
 ---
 
 ```
 📂nexus-engine/
-├── 📁dist-electron/
-│   ├── 📄main.js
-│   └── 📄preload.js
 ├── 📁electron/
 │   ├── 📁ipc/
 │   │   ├── 📄appHandlers.ts
@@ -28,17 +25,25 @@
 ├── 📁src/
 │   ├── 📁components/
 │   │   ├── 📁editors/                            (empty for now)
-│   │   ├── 📁layout/                             (empty for now)
+│   │   ├── 📁layout/
+│   │   │   └── 📄MainLayout.tsx
 │   │   ├── 📁modals/
 │   │   │   └── 📄NewProjectModal.tsx
 │   │   ├── 📁panels/                             (empty for now)
-│   │   └── 📁ui/                                 (empty for now)
+│   │   ├── 📁screens/
+│   │   │   └── 📄WelcomeScreen.tsx
+│   │   └── 📁ui/
+│   │       └── 📄ErrorBoundary.tsx
 │   ├── 📁engine/                                 (empty for now)
 │   ├── 📁hooks/
 │   │   └── 📄useNewProject.ts
-│   ├── 📁stores/                                 (empty for now)
+│   ├── 📁routes/
+│   │   └── 📄AppRoutes.tsx
+│   ├── 📁stores/
+│   │   └── 📄projectStore.ts
 │   ├── 📁types/
 │   │   ├── 📄electron.d.ts
+│   │   ├── 📄global.d.ts
 │   │   └── 📄style.d.ts
 │   ├── 📁utils/
 │   │   ├── 📄formatters.ts

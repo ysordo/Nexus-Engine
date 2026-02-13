@@ -6,8 +6,6 @@ const allowedChannels = [
   'app:getVersion', 
   'app:showError', 
   'app:showMessage',
-  'project:getRecent',
-  'project:save',
   'log:info',
   'log:warn',
   'log:error',
@@ -15,7 +13,11 @@ const allowedChannels = [
   'path:normalize',
   'path:isInsideProject',
   'fs:selectDirectory',
+  'fs:selectFolder',
   'project:create',
+  'project:open',
+  'project:getRecent',
+  'project:save',
 ] as const;
 type AllowedChannel = typeof allowedChannels[number];
 
@@ -39,6 +41,8 @@ const api = {
     }
     ipcRenderer.removeAllListeners(channel);
   },
+  getRecentProjects: () => ipcRenderer.invoke('project:getRecent'),
+  openProject: (path: string) => ipcRenderer.invoke('project:open', path),
 };
 
 // Exponer API de forma segura

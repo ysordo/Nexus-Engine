@@ -4,14 +4,16 @@ export type AllowedChannel =
   'app:getVersion' | 
   'app:showError' | 
   'app:showMessage' |
-  'project:getRecent' |
-  'project:save' |
   'log:info' |
   'log:warn' |
   'log:error' |
   'log:debug' |
   'fs:selectDirectory' |
-  'project:create';
+  'fs:selectFolder' |
+  'project:create' |
+  'project:open' |
+  'project:getRecent' |
+  'project:save';
 
 export interface ElectronAPI {
   invoke: (_channel: AllowedChannel, ...args: unknown[]) => Promise<{ success: boolean; data?: unknown; error?: string }>;

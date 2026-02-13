@@ -3,9 +3,13 @@ import react from '@vitejs/plugin-react';
 import tailwindcss from '@tailwindcss/vite';
 import electron from 'vite-plugin-electron/simple';
 import { resolve } from 'path';
+import { version } from './package.json';
 
 // https://vitejs.dev/config/
 export default defineConfig({
+  define: {
+    __ENGINE_VERSION__: JSON.stringify(version)
+  },
   plugins: [
     react(),
     tailwindcss(),
@@ -14,6 +18,9 @@ export default defineConfig({
         // Entry file for Electron's main process
         entry: 'electron/main.ts',
         vite: {
+          define: {
+            __ENGINE_VERSION__: JSON.stringify(version)
+          },
           resolve: {
             alias: {
               '@': resolve(__dirname, './src'),

@@ -1,1 +1,29 @@
 @import "tailwindcss";
+
+.panels {
+    @apply grid grid-cols-12 grid-rows-12 h-screen p-2 gap-2;
+}
+
+.left, .right, .viewport-3d, .bottom {
+    @apply p-2;
+}
+
+.left, .right, .viewport-3d {
+    @apply row-span-10 border;
+}
+
+.viewport-3d {
+    @apply col-span-8;
+}
+
+.left, .right {
+    @apply col-span-2 flex flex-col overflow-x-scroll text-nowrap;
+}
+
+.bottom {
+    @apply col-span-12 row-span-2 border;
+}
+
+.btn {
+    @apply fixed bottom-4 right-4 hover:cursor-pointer border bg-green-950 text-white p-2 rounded-lg;
+}

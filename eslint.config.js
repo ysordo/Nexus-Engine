@@ -18,6 +18,7 @@ export default [
         ...globals.browser,
         ...globals.node,
         ...globals.es2020,
+        __ENGINE_VERSION__: 'readonly',
       },
       parser: tsParser,
     },
@@ -39,4 +40,5 @@ export default [
       ],
     },
   },
+
 ];

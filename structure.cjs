@@ -8,7 +8,7 @@ function generateDirectoryTree(startPath, outputFile, depth = 10) {
     '.git',
     'dist',
     '.dist',
-    './dist-electron',
+    'dist-electron',
     'docs',
     'build',
     '.vscode',

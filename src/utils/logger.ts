@@ -15,7 +15,7 @@ export const logger = {
   error: (message: string, error?: Error) => {
     console.error(message, error);
     logs.push({ level: 'error', message: `${message} ${error?.stack || ''}`, timestamp: new Date().toISOString() });
-    sendLogToMain('log:error', message);
+    sendLogToMain('log:error', `${message}: ${JSON.stringify(error)}`);
   },
   warn: (message: string, ...args: unknown[]) => {
     console.warn(message);

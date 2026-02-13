@@ -1,8 +1,8 @@
-import { formatDistanceToNow, parseISO } from 'date-fns';
+import { formatDistanceToNow } from 'date-fns';
 import { es } from 'date-fns/locale'; // Para español, ajusta si es necesario
 
 export const formatRelativeDate = (dateStr: string) => {
-  return formatDistanceToNow(parseISO(dateStr), { addSuffix: true, locale: es }); // "hace 2 horas"
+  return dateStr && formatDistanceToNow(new Date(dateStr), { addSuffix: true, locale: es }); // "hace 2 horas"
 };
 
 export const formatFileSize = (bytes: number): string => {
